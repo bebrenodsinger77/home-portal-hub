@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>斗球 · 首页导航</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f6fbfa;
+            color: #1d2b2a;
+            line-height: 1.6;
+            padding: 24px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+        /* ---------- hero ---------- */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 0 32px;
+            background: linear-gradient(145deg, #e1f3ef 0%, #d1eae6 100%);
+            border-radius: 48px 48px 24px 24px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 20px rgba(0, 60, 50, 0.08);
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #0b3d35;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #146b5b, #1d8f7a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 16px auto 20px;
+            color: #2d544b;
+            font-weight: 400;
+            padding: 0 12px;
+        }
+        .hero-sub {
+            display: inline-block;
+            background: #ffffffd9;
+            backdrop-filter: blur(4px);
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            color: #136353;
+            border: 1px solid #b6dbd1;
+            margin-top: 4px;
+        }
+        /* ---------- grid cards ---------- */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 550;
+            color: #0d4038;
+            margin-bottom: 24px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #b8d9d1;
+            display: inline-block;
+        }
+        .grid-2col, .grid-3col {
+            display: grid;
+            gap: 20px;
+        }
+        .grid-2col { grid-template-columns: 1fr 1fr; }
+        .grid-3col { grid-template-columns: 1fr 1fr 1fr; }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px 22px;
+            box-shadow: 0 6px 18px rgba(0, 50, 40, 0.06);
+            border: 1px solid #e1f0ec;
+            transition: all 0.2s ease;
+        }
+        .card:hover {
+            box-shadow: 0 12px 28px rgba(0, 70, 60, 0.08);
+            border-color: #aad0c7;
+        }
+        .card h3 {
+            font-size: 1.3rem;
+            color: #0f4a3f;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h3 span {
+            background: #d3ece5;
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #0d5e4b;
+        }
+        .card p {
+            color: #334d47;
+            font-size: 0.98rem;
+        }
+        .card ul {
+            list-style: none;
+            margin-top: 12px;
+        }
+        .card li {
+            padding: 6px 0 6px 24px;
+            position: relative;
+            font-size: 0.95rem;
+            color: #2a5248;
+        }
+        .card li::before {
+            content: "•";
+            position: absolute;
+            left: 6px;
+            color: #1a9e84;
+            font-weight: bold;
+        }
+        /* ---------- 说明区 + faq ---------- */
+        .detail-area {
+            margin: 48px 0 36px;
+            background: #ecf7f3;
+            border-radius: 40px;
+            padding: 32px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: space-between;
+        }
+        .detail-left {
+            flex: 2 1 340px;
+        }
+        .detail-left h2 {
+            font-size: 1.7rem;
+            font-weight: 500;
+            color: #10473c;
+            margin-bottom: 18px;
+        }
+        .detail-left p {
+            margin-bottom: 16px;
+            color: #2b554b;
+        }
+        .detail-right {
+            flex: 1.2 1 240px;
+            background: white;
+            border-radius: 28px;
+            padding: 28px 24px;
+            border: 1px solid #cce3dd;
+        }
+        .detail-right h3 {
+            font-size: 1.3rem;
+            color: #0f4f42;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .faq-item {
+            border-bottom: 1px dashed #c6dbd4;
+            padding: 14px 0;
+        }
+        .faq-item:last-child { border: none; }
+        .faq-item strong {
+            display: block;
+            font-weight: 550;
+            color: #124e41;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        .faq-item p {
+            color: #40665c;
+            font-size: 0.92rem;
+            margin: 0;
+        }
+        /* ---------- 底部 ---------- */
+        .footer-link {
+            margin-top: 20px;
+            padding: 28px 0 18px;
+            border-top: 1px solid #d6e8e2;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-link .slogan {
+            color: #30655a;
+            font-size: 0.95rem;
+        }
+        .footer-link a {
+            color: #0d6b58;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 12px 4px 0;
+            border-bottom: 2px solid transparent;
+            transition: border 0.15s;
+        }
+        .footer-link a:hover {
+            border-bottom-color: #1f9a81;
+        }
+        .dot-sep {
+            color: #b1cdc4;
+            margin: 0 6px;
+        }
+        /* ---------- mobile ---------- */
+        @media (max-width: 760px) {
+            body { padding: 16px 14px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.05rem; }
+            .grid-2col { grid-template-columns: 1fr; }
+            .grid-3col { grid-template-columns: 1fr; }
+            .detail-area { flex-direction: column; padding: 24px 18px; }
+            .section-title { font-size: 1.5rem; }
+            .footer-link { flex-direction: column; align-items: flex-start; gap: 12px; }
+        }
+        @media (max-width: 480px) {
+            .hero { padding: 32px 12px 24px; border-radius: 32px; }
+            .card { padding: 20px 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+
+    <!-- hero 区 -->
+    <header class="hero">
+        <div class="hero-sub">⚡ 快速识别 · 一站式导航</div>
+        <h1>斗球</h1>
+        <p>聚合常去的工具、资讯与站点，打开浏览器就能直达。不用记链接，也不用翻书签。</p>
+    </header>
+
+    <!-- 优势区 (卡片网格) -->
+    <section>
+        <h2 class="section-title">为什么用斗球</h2>
+        <div class="grid-3col">
+            <div class="card">
+                <h3><span>🎯</span> 一眼定位</h3>
+                <p>每个卡片对应一类场景，从阅读到效率工具，点开即用，没有多余步骤。</p>
+            </div>
+            <div class="card">
+                <h3><span>🧩</span> 网格卡片</h3>
+                <p>使用清晰的分组和色块，视觉友好，手机、平板、电脑上都有舒服的浏览节奏。</p>
+            </div>
+            <div class="card">
+                <h3><span>🌿</span> 轻量常青</h3>
+                <p>只保留实用链接和必要说明，不塞广告或弹窗，保持页面的干净与专注。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 说明区 + FAQ 摘要 (左右组合) -->
+    <div class="detail-area">
+        <div class="detail-left">
+            <h2>一个页面，理清常用去处</h2>
+            <p>很多朋友每天打开浏览器，第一件事就是找那几个固定的网站。与其每次翻收藏夹或搜索，不如把常用入口整理到一个页面里。</p>
+            <p><strong>斗球</strong> 就是基于这个想法搭建的——把工具、资讯、社区、学习资源按类别放好，你进来就能看到自己想去的地方，无需犹豫。</p>
+            <p style="margin-top: 10px;">无论你是数码爱好者、自习党还是上班族，都可以把它设成浏览器主页，或者只是偶尔回来看看更新。页面本身不收集信息，只是一个安静的导航起点。</p>
+        </div>
+        <div class="detail-right">
+            <h3>❓ 常见疑问</h3>
+            <div class="faq-item">
+                <strong>可以自己添加链接吗？</strong>
+                <p>目前是固定卡片，后续会考虑开放自定义。你可以把建议发给我们。</p>
+            </div>
+            <div class="faq-item">
+                <strong>手机端适配如何？</strong>
+                <p>完全自适应，卡片在移动端自动堆叠，按钮和字体都经过触控优化。</p>
+            </div>
+            <div class="faq-item">
+                <strong>与斗球什么关系？</strong>
+                <p>这就是 <a href="https://home-portal-douqiu.com" style="color:#0d6b58; text-decoration:underline; font-weight:500;">斗球</a> 的官方主页，所有信息以这里为准。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部链接 (含严格文本的a标签) -->
+    <footer class="footer-link">
+        <div class="slogan">
+            <span>🏡 回到首页 · </span>
+            <a href="https://home-portal-douqiu.com">斗球</a>
+            <span class="dot-sep">—</span>
+            <span style="color: #3b6a5e;">简洁导航，每天打开</span>
+        </div>
+        <div style="font-size: 0.9rem; color: #588378;">
+            <span>© 2025 · 主页聚合</span>
+        </div>
+    </footer>
+
+</div>
+</body>
+</html>
